@@ -143,7 +143,7 @@ Principle: **the smallest product that can produce one measurable promotion.**
 
 `worker`, `employer`, `site`, `cohort`, `competency`, `task_competency_map`, `worker_competency` (source: self / supervisor / assessment), `lesson`, `simulation`, `attempt`, `rubric_score`, `nomination`, `outcome`, `consent`.
 
-### Stack (decided in the next step)
+### Stack (after cohort 1, not before; the pilot runs on Forms + WhatsApp + Sheets)
 
 - One FastAPI app with PostgreSQL, as a single deployable in Docker on one small VM plus managed Postgres.
 - Still to choose: server-rendered pages (lightest on cheap phones) or a small React/TypeScript frontend.
@@ -183,7 +183,7 @@ Principle: **the smallest product that can produce one measurable promotion.**
 
 - A 10-competency framework, reviewed by 2 working supervisors.
 - 10 lessons (phone-recorded, in Hindi), plus 4 simulations and their rubrics.
-- The MVP app.
+- The **concierge MVP**: Google Forms, WhatsApp and Sheets, no code. See [03-hyderabad-pilot.md](03-hyderabad-pilot.md). The real app gets built after cohort 1, from whatever was painful to do by hand.
 - **One design partner signs a letter of intent (LOI)** covering:
   - 25–40 workers across 2–4 sites
   - protected learning time
@@ -222,7 +222,7 @@ Principle: **the smallest product that can produce one measurable promotion.**
 
 1. ~~Which city can we be in every week?~~ Hyderabad.
 2. Do we have any existing contacts at warehouses, dark stores or logistics companies?
-3. Who on the team builds, and who does field interviews?
+3. ~~Who on the team builds, and who does field interviews?~~ Solo founder, no contacts yet (18 Dec 2026). Discovery stretches to 4 weeks, and the pilot runs as a concierge MVP.
 4. ~~Which languages after Hindi?~~ Telugu + Hindi/Dakhni. The final lesson language comes from interview data.
 5. What is the budget for the first 90 days?
 

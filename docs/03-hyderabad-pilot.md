@@ -51,3 +51,76 @@ Weeks 2–3: warehouse-cluster days (north, then south), the remaining interview
 - Telangana gig workers law: [PRS draft bill brief](https://prsindia.org/bills/states/the-draft-telangana-gig-and-platform-workers-registration-social-security-and-welfare-bill-2025), [Act 21 of 2026 (PRS)](https://prsindia.org/files/bills_acts/acts_states/telangana/2026/Act21of2026TG.pdf)
 - TGPWU: [tgpwu.org](https://tgpwu.org/?p=101)
 - TASK: [Vikaspedia](https://www.vikaspedia.in/social-welfare/skill-development/best-practices-on-skill-development/telangana-academy-for-skill-knowledge), [Vahan–TASK partnership](https://indiaeducationdiary.in/?p=303715)
+
+---
+
+## Solo founder, zero contacts (updated 18 Dec 2026)
+
+### What changes
+
+| Before | Now | Why |
+|---|---|---|
+| Discovery takes 3 weeks | **4 weeks**, so the whole plan is about 14 weeks | One person can't run 50 interviews and cold outreach in 3 weeks |
+| Build the MVP app in weeks 4–7 | **Concierge MVP, no code** (see below) | Your time goes to employers. An app before a signed partner is the most expensive way to learn nothing |
+| Employer intros come from contacts | **Bottom-up referral chain** plus cold LinkedIn | You have no contacts, but workers are reachable today |
+
+The gate thresholds in the interview guide stay the same. Set them now, before the first interview.
+
+### The referral chain (your main route to employers)
+
+```
+worker (outside the store/warehouse)
+  → "Who is your supervisor? Would they talk to me for 15 minutes?"
+supervisor / store manager
+  → "Who decides on promotions above you? Could you introduce me?"
+city or site ops head  = employer interview, and later the pilot ask
+```
+
+Every worker interview ends with that ask. A warm intro from their own supervisor beats any cold message.
+
+### Cold LinkedIn (runs in parallel)
+
+Targets: Hyderabad ops managers, warehouse heads and managers, dark-store city leads, and HR heads at 3PLs.
+
+**Connection note (under 300 characters):**
+> Hi {name}, I'm researching how warehouse and dark-store associates in Hyderabad move up to shift-lead roles. Not selling anything. Could I get 15 minutes of your experience on how you pick and train shift leads?
+
+**After they accept:**
+> Thanks for connecting. I'm speaking with about 10 ops leaders in Hyderabad about how they find and prepare shift leads and supervisors. 15 minutes on a call, or I can come to your site, whichever is easier. In return I'll share an anonymised summary of what I learn across all the conversations. Would any time this week or next work?
+
+Send in batches of 20 and log every send and reply. **If a batch of 20 gives fewer than 2 calls, change the message, not the volume** [ASSUMPTION: threshold; adjust after batch 1]. The anonymised summary you promise is a reason to say yes and a reason to come back for the pilot ask.
+
+### Walk-in script (dark-store managers)
+
+Ask when the store is quiet. Never during a rush.
+
+> **EN:** "Hi, I'm doing research on how people grow from associate to shift lead in dark stores. I'm not from any company and I'm not selling anything. When could I come back for 15 minutes to ask how you pick your shift leads?"
+>
+> **HI:** "नमस्ते, मैं रिसर्च कर रहा/रही हूँ कि डार्क स्टोर में लोग एसोसिएट से शिफ़्ट लीड कैसे बनते हैं। मैं किसी कंपनी से नहीं हूँ, कुछ बेच नहीं रहा/रही। कब 15 मिनट मिलेंगे जब मैं आकर पूछ सकूँ कि आप शिफ़्ट लीड कैसे चुनते हैं?"
+
+### A solo week (weeks 1–4)
+
+| Slot | Do |
+|---|---|
+| 3 field sessions, timed to shift changes | Worker and supervisor interviews (aim for 3–4 per session) and walk-ins |
+| 2 desk days | LinkedIn batches, employer calls, notes |
+| 1 day | Synthesis: update the hypothesis table, fix the guide |
+| 1 day | Off. This is a long game |
+
+### Concierge MVP (the first pilot, no code)
+
+| MVP piece | Concierge version |
+|---|---|
+| Onboarding by tasks | Google Form with the task cards as checkboxes |
+| Experience → competencies | A Sheet with a lookup tab (task → competency) |
+| Lessons | Phone-recorded videos sent on WhatsApp (or unlisted YouTube), 7 minutes or less |
+| Simulations | Paper or Sheet exercises. Role-plays done in person, scored by their supervisor |
+| Rubric scores and dashboard | One Sheet. The employer gets a view-only tab with consented workers only |
+| Skill passport | A one-page PDF per worker, which they own |
+| Outcomes | A Sheet row per worker at 30, 60 and 90 days |
+
+Data rules still apply: one Google account with 2-step verification, minimal fields, recorded consent, and nothing shared with the employer without the worker's consent. If cohort 1 works, the app gets built from whatever was painful to do by hand. The existing `index.html` is a concept demo only.
+
+### The co-founder question
+
+Solo is fine for discovery. It is risky for running a pilot and building at the same time. The best co-founder profile for this is **someone who has been a warehouse or dark-store supervisor** and can talk to workers and ops heads as a peer. You will meet several in the next 4 weeks. Treat the supervisor interviews as co-founder and advisor scouting too, but don't ask anyone until the go/no-go result is in.
