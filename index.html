@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Up: From Gig Work to Operations</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#666; --bg:#fafaf7; --card:#fff; --accent:#0a7c5a; --line:#e4e4de; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:680px; margin:auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.15rem; margin:32px 0 8px; }
+  p.lead { color:var(--muted); margin:0 0 24px; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  select, input { width:100%; padding:10px; font:inherit; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:end; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+  .card h3 { margin:0 0 4px; font-size:1.05rem; }
+  .card .why { color:var(--muted); margin:0 0 8px; font-size:.95rem; }
+  .step { display:inline-block; font-size:.8rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; }
+  ul { padding-left:20px; margin:8px 0; }
+  .task { display:flex; gap:10px; align-items:flex-start; padding:6px 0; }
+  .task input { width:auto; margin-top:4px; accent-color:var(--accent); }
+  .task.done span { text-decoration:line-through; color:var(--muted); }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin-top:8px; }
+  .bar div { height:100%; background:var(--accent); transition:width .3s; }
+  .resume li { margin:4px 0; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Level Up</h1>
+  <p class="lead">You've already been doing real operations work. Here's how to turn it into a supervisor or manager role.</p>
+
+  <label for="gig">What gig work do you do?</label>
+  <select id="gig">
+    <option value="">Pick one…</option>
+    <option value="delivery">Food / parcel delivery</option>
+    <option value="rideshare">Rideshare driving</option>
+    <option value="warehouse">Warehouse picking / packing</option>
+    <option value="shopper">Grocery shopping / fulfillment</option>
+    <option value="moving">Moving / task work</option>
+  </select>
+  <div class="row">
+    <div><label for="months">Months doing it</label><input id="months" type="number" min="0" inputmode="numeric" placeholder="18"></div>
+    <div><label for="jobs">Jobs completed (approx.)</label><input id="jobs" type="number" min="0" inputmode="numeric" placeholder="2500"></div>
+  </div>
+  <label for="rating">Rating / on-time % (optional)</label>
+  <input id="rating" placeholder="4.9 stars or 98% on-time">
+
+  <div id="out" class="hidden">
+    <h2>What you already bring</h2>
+    <div class="card"><ul id="skills"></ul></div>
+
+    <h2>Put it on your resume like this</h2>
+    <div class="card"><ul id="resume" class="resume"></ul></div>
+
+    <h2>Your path</h2>
+    <div class="card">
+      <strong id="pct">0% done</strong>
+      <div class="bar"><div id="fill" style="width:0"></div></div>
+    </div>
+    <div id="ladder"></div>
+  </div>
+</main>
+
+<script>
+const GIGS = {
+  delivery:  { label:"delivery driver", unit:"deliveries", skills:["Route planning and time management under pressure","Customer service and handling complaints","Working independently without a supervisor","Solving problems on the spot (wrong address, missing items)"] },
+  rideshare: { label:"rideshare driver", unit:"trips", skills:["Customer service with thousands of strangers","Safety awareness and judgment","Reliability: showing up and finishing every shift","Navigation and planning around traffic"] },
+  warehouse: { label:"warehouse associate", unit:"orders picked", skills:["Pick accuracy and hitting rate targets","Safety procedures and equipment awareness","Using scanners and warehouse software","Working fast as part of a shift team"] },
+  shopper:   { label:"grocery shopper", unit:"orders", skills:["Inventory knowledge: knowing where everything is","Picking and substitution decisions","Order accuracy and quality control","Communicating with customers in real time"] },
+  moving:    { label:"moving / task worker", unit:"jobs", skills:["Load planning and safe material handling","Teamwork on physical jobs","Estimating time and effort for a job","Client communication and expectations"] },
+};
+
+// ponytail: static ladder for warehouse/ops track; add other tracks (logistics, dispatch) when users ask
+const LADDER = [
+  { role:"Warehouse / Fulfillment Associate", why:"Get inside a building where promotions happen. Many of these jobs hire in days.", tasks:[
+    "Apply to 5 warehouse or fulfillment associate roles",
+    "Complete OSHA 10-Hour General Industry training",
+    "Get forklift / powered industrial truck certified (usually through your employer)",
+  ]},
+  { role:"Team Lead / Shift Lead", why:"Leads are picked from reliable associates who help others.", tasks:[
+    "Volunteer to train new hires on your shift",
+    "Learn Excel basics: SUM, filters, sorting, pivot tables",
+    "Ask your manager which numbers they track (rate, accuracy, safety)",
+    "Hit your rate target 4 weeks in a row",
+  ]},
+  { role:"Operations Supervisor", why:"Supervisors own the numbers and the people for a whole shift.", tasks:[
+    "Learn the core KPIs: units per hour, order accuracy, on-time shipping",
+    "Earn a Lean Six Sigma Yellow Belt",
+    "Run one small improvement on your shift and write down the before/after numbers",
+    "Earn the Google Project Management Certificate (Coursera)",
+  ]},
+  { role:"Warehouse / Operations Manager", why:"Managers plan labor, budgets, inventory and hiring across shifts.", tasks:[
+    "Learn labor planning: how many people per shift for the volume",
+    "Learn inventory control: cycle counts, shrink, slotting",
+    "Earn an ASCM certification (CPIM or CLTD)",
+    "Rewrite your resume with numbers from every role above",
+  ]},
+];
+
+const $ = id => document.getElementById(id);
+const done = new Set(JSON.parse(localStorage.getItem("levelup-done") || "[]"));
+const saved = JSON.parse(localStorage.getItem("levelup-form") || "{}");
+["gig","months","jobs","rating"].forEach(k => { if (saved[k]) $(k).value = saved[k]; });
+
+function li(text) { const el = document.createElement("li"); el.textContent = text; return el; }
+
+function render() {
+  const g = GIGS[$("gig").value];
+  const form = { gig:$("gig").value, months:$("months").value, jobs:$("jobs").value, rating:$("rating").value.trim() };
+  localStorage.setItem("levelup-form", JSON.stringify(form));
+  $("out").classList.toggle("hidden", !g);
+  if (!g) return;
+
+  $("skills").replaceChildren(...g.skills.map(li));
+
+  const n = Number(form.jobs), m = Number(form.months);
+  const bullets = [
+    `Completed ${n ? n.toLocaleString() + "+" : "hundreds of"} ${g.unit} as an independent ${g.label}${m ? ` over ${m} months` : ""}`,
+    form.rating ? `Maintained a ${form.rating} rating through consistent, accurate service` : `Kept a consistently high customer rating with no supervision`,
+    `Managed my own schedule, routes and workload to hit daily targets`,
+  ];
+  $("resume").replaceChildren(...bullets.map(li));
+
+  const ladder = $("ladder");
+  ladder.replaceChildren();
+  let total = 0;
+  LADDER.forEach((step, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<span class="step">Step ${i + 1}</span><h3></h3><p class="why"></p>`;
+    card.querySelector("h3").textContent = step.role;
+    card.querySelector(".why").textContent = step.why;
+    step.tasks.forEach((t, j) => {
+      const id = `${i}-${j}`; total++;
+      const row = document.createElement("label");
+      row.className = "task" + (done.has(id) ? " done" : "");
+      row.innerHTML = `<input type="checkbox"><span></span>`;
+      row.querySelector("span").textContent = t;
+      const cb = row.querySelector("input");
+      cb.checked = done.has(id);
+      cb.onchange = () => {
+        cb.checked ? done.add(id) : done.delete(id);
+        localStorage.setItem("levelup-done", JSON.stringify([...done]));
+        row.classList.toggle("done", cb.checked);
+        progress(total);
+      };
+      card.appendChild(row);
+    });
+    ladder.appendChild(card);
+  });
+  progress(total);
+}
+
+function progress(total) {
+  const pct = Math.round(done.size / total * 100);
+  $("pct").textContent = `${pct}% done`;
+  $("fill").style.width = pct + "%";
+}
+
+["gig","months","jobs","rating"].forEach(k => $(k).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
