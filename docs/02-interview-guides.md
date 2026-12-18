@@ -31,6 +31,10 @@ These are guides, not scripts. Follow the person's story, and use the questions 
 > **EN:** "We're a small team researching how people in warehouse and delivery work can move to better roles. This is not a job interview and we can't offer jobs. It takes about 30 minutes, you can skip any question or stop anytime, and we won't write your name down. Is that okay?"
 >
 > **HI:** "हम एक छोटी टीम हैं जो समझना चाहती है कि गोदाम और डिलीवरी का काम करने वाले लोग बेहतर पोज़िशन तक कैसे पहुँच सकते हैं। यह नौकरी का इंटरव्यू नहीं है और हम नौकरी नहीं दे सकते। लगभग 30 मिनट लगेंगे, आप कोई भी सवाल छोड़ सकते हैं या कभी भी रुक सकते हैं, और हम आपका नाम नहीं लिखेंगे। क्या यह ठीक है?"
+>
+> **TE:** "మేము ఒక చిన్న టీమ్. గోదాముల్లో, డెలివరీలో పని చేసేవాళ్ళు మంచి పొజిషన్‌కి ఎలా ఎదగవచ్చో తెలుసుకోవాలనుకుంటున్నాం. ఇది ఉద్యోగ ఇంటర్వ్యూ కాదు, మేము ఉద్యోగాలు ఇవ్వలేము. సుమారు 30 నిమిషాలు పడుతుంది. మీకు ఇష్టం లేని ప్రశ్నకు జవాబు ఇవ్వనక్కర్లేదు, ఎప్పుడైనా ఆపేయొచ్చు. మీ పేరు మేము రాయము. మీకు ఓకేనా?"
+>
+> *(The Telugu needs a native speaker's check before field use.)*
 
 ### Where to find people
 
@@ -71,22 +75,24 @@ Ask in the language the person prefers. Hindi is given for the key questions; ad
 2. How long have you done this work? What did you do before?
    *यह काम कितने समय से कर रहे हैं? इससे पहले क्या करते थे?*
 3. Are you on company roll, contract (through an agency), or app-based? *(note only)*
+3a. Which state are you from, and which language do you speak at home? *(note only; this decides the lesson language)*
+    *आप किस राज्य से हैं, घर में कौन सी भाषा बोलते हैं?* / *మీది ఏ రాష్ట్రం? ఇంట్లో ఏ భాష మాట్లాడతారు?*
 
 ### B. Tasks beyond the job title (8 min) → H7, experience mapping
 
 4. Show the task cards (print them, one per card). Ask: **"Which of these have you done in the last month?"**
    *"पिछले महीने इनमें से कौन-कौन से काम आपने किए हैं?"*
 
-   | Card | Hindi |
-   |---|---|
-   | Counted stock | स्टॉक गिना |
-   | Found why stock didn't match | स्टॉक मैच नहीं हुआ तो वजह ढूँढी |
-   | Taught a new person the work | नए व्यक्ति को काम सिखाया |
-   | Used a scanner or company app | स्कैनर या कंपनी का ऐप चलाया |
-   | Filled a register or report | रजिस्टर या रिपोर्ट भरी |
-   | Handled an angry customer or rider | नाराज़ ग्राहक या राइडर को संभाला |
-   | Told others what to do during a rush | भीड़ के समय दूसरों को काम बाँटा |
-   | Ran things when the supervisor was away | सुपरवाइज़र के न होने पर काम संभाला |
+   | Card | Hindi | Telugu |
+   |---|---|---|
+   | Counted stock | स्टॉक गिना | స్టాక్ లెక్కపెట్టాను |
+   | Found why stock didn't match | स्टॉक मैच नहीं हुआ तो वजह ढूँढी | స్టాక్ సరిపోకపోతే కారణం కనిపెట్టాను |
+   | Taught a new person the work | नए व्यक्ति को काम सिखाया | కొత్తగా వచ్చినవాళ్ళకి పని నేర్పించాను |
+   | Used a scanner or company app | स्कैनर या कंपनी का ऐप चलाया | స్కానర్ లేదా కంపెనీ యాప్ వాడాను |
+   | Filled a register or report | रजिस्टर या रिपोर्ट भरी | రిజిస్టర్ లేదా రిపోర్ట్ నింపాను |
+   | Handled an angry customer or rider | नाराज़ ग्राहक या राइडर को संभाला | కోపంగా ఉన్న కస్టమర్‌ని లేదా రైడర్‌ని హ్యాండిల్ చేశాను |
+   | Told others what to do during a rush | भीड़ के समय दूसरों को काम बाँटा | రష్ టైమ్‌లో ఎవరు ఏం చేయాలో చెప్పాను |
+   | Ran things when the supervisor was away | सुपरवाइज़र के न होने पर काम संभाला | సూపర్‌వైజర్ లేనప్పుడు పని చూసుకున్నాను |
 
    For each "yes": *"Tell me about the last time."* Note how often it happens and one concrete example.
 5. Has there been a time you ran things when the supervisor wasn't there? What happened?

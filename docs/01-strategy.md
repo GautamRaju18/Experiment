@@ -89,7 +89,7 @@ Riders come in Phase 2 through paths attached to dark stores (rider → dark-sto
 - new stores create new supervisory roles
 - the employer can measure outcomes
 
-**City:** wherever we can be on-site every week. Candidates are Bengaluru, Delhi NCR, Mumbai MMR (including Bhiwandi) and Hyderabad. **Needs your input.**
+**City: Hyderabad** (decided 18 Dec 2026). The field plan, languages and local ecosystem are in [03-hyderabad-pilot.md](03-hyderabad-pilot.md).
 
 ---
 
@@ -220,10 +220,10 @@ Principle: **the smallest product that can produce one measurable promotion.**
 
 ## Open questions for the founding team
 
-1. Which city can we be in every week?
+1. ~~Which city can we be in every week?~~ Hyderabad.
 2. Do we have any existing contacts at warehouses, dark stores or logistics companies?
 3. Who on the team builds, and who does field interviews?
-4. Which languages after Hindi?
+4. ~~Which languages after Hindi?~~ Telugu + Hindi/Dakhni. The final lesson language comes from interview data.
 5. What is the budget for the first 90 days?
 
 ---
